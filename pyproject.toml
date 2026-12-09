@@ -25,14 +25,14 @@ dependencies = []
 control-plane = ["psycopg[binary]>=3.2,<4"]
 dev = [
   "build>=1.2,<2",
-  "cryptography>=50,<51",
+  "cryptography>=50,<52",
   "hypothesis>=6.167,<7",
   "jsonschema>=4.23,<5",
   "pip-audit>=2.10,<3",
   "ruff>=0.9,<1",
 ]
 openai = ["openai-agents>=0.22,<0.27", "pydantic>=2.10,<3"]
-signing = ["cryptography>=50,<51"]
+signing = ["cryptography>=50,<52"]
 
 [project.urls]
 Homepage = "https://github.com/DigiTrans-App/provable-agent-reference"
