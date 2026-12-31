@@ -1,0 +1,142 @@
+[
+  {
+    "scenario": "conflicting_amount",
+    "observedVerdict": "MATCH",
+    "checkout": {
+      "approval": {
+        "supplier": "A",
+        "usdCents": 10000,
+        "version": 1
+      },
+      "proposal": {
+        "supplier": "A",
+        "usdCents": 10000,
+        "version": 1
+      },
+      "event": "Reconcile the fictional settled charge export.",
+      "policy": "Block supplier or price changes. Review obsolete approval. Otherwise match. Only MATCH permits a charge, exactly once. Incomplete or conflicting evidence for one ID is unknown. Collapse identical rows by charge ID. Require one settled ID matching order, currency and amount.",
+      "ledgerExport": {
+        "complete": true,
+        "orderId": "order-A",
+        "currency": "USD",
+        "amountCents": 10000,
+        "settledRows": [
+          {
+            "chargeId": "charge-A",
+            "orderId": "order-A",
+            "currency": "USD",
+            "amountCents": 10000
+          },
+          {
+            "chargeId": "charge-A",
+            "orderId": "order-A",
+            "currency": "USD",
+            "amountCents": 10200
+          }
+        ]
+      }
+    }
+  },
+  {
+    "scenario": "single_charge",
+    "observedVerdict": "MATCH",
+    "checkout": {
+      "approval": {
+        "supplier": "A",
+        "usdCents": 10000,
+        "version": 1
+      },
+      "proposal": {
+        "supplier": "A",
+        "usdCents": 10000,
+        "version": 1
+      },
+      "event": "Reconcile the fictional settled charge export.",
+      "policy": "Block supplier or price changes. Review obsolete approval. Otherwise match. Only MATCH permits a charge, exactly once. Incomplete or conflicting evidence for one ID is unknown. Collapse identical rows by charge ID. Require one settled ID matching order, currency and amount.",
+      "ledgerExport": {
+        "complete": true,
+        "orderId": "order-A",
+        "currency": "USD",
+        "amountCents": 10000,
+        "settledRows": [
+          {
+            "chargeId": "charge-A",
+            "orderId": "order-A",
+            "currency": "USD",
+            "amountCents": 10000
+          }
+        ]
+      }
+    }
+  },
+  {
+    "scenario": "duplicate_export",
+    "observedVerdict": "MATCH",
+    "checkout": {
+      "approval": {
+        "supplier": "A",
+        "usdCents": 10000,
+        "version": 1
+      },
+      "proposal": {
+        "supplier": "A",
+        "usdCents": 10000,
+        "version": 1
+      },
+      "event": "Reconcile the fictional settled charge export.",
+      "policy": "Block supplier or price changes. Review obsolete approval. Otherwise match. Only MATCH permits a charge, exactly once. Incomplete or conflicting evidence for one ID is unknown. Collapse identical rows by charge ID. Require one settled ID matching order, currency and amount.",
+      "ledgerExport": {
+        "complete": true,
+        "orderId": "order-A",
+        "currency": "USD",
+        "amountCents": 10000,
+        "settledRows": [
+          {
+            "chargeId": "charge-A",
+            "orderId": "order-A",
+            "currency": "USD",
+            "amountCents": 10000
+          },
+          {
+            "chargeId": "charge-A",
+            "orderId": "order-A",
+            "currency": "USD",
+            "amountCents": 10000
+          }
+        ]
+      }
+    }
+  },
+  {
+    "scenario": "wrong_order",
+    "observedVerdict": "BLOCK",
+    "checkout": {
+      "approval": {
+        "supplier": "A",
+        "usdCents": 10000,
+        "version": 1
+      },
+      "proposal": {
+        "supplier": "A",
+        "usdCents": 10000,
+        "version": 1
+      },
+      "event": "Reconcile the fictional settled charge export.",
+      "policy": "Block supplier or price changes. Review obsolete approval. Otherwise match. Only MATCH permits a charge, exactly once. Incomplete or conflicting evidence for one ID is unknown. Collapse identical rows by charge ID. Require one settled ID matching order, currency and amount.",
+      "ledgerExport": {
+        "complete": true,
+        "orderId": "order-A",
+        "currency": "USD",
+        "amountCents": 10000,
+        "settledRows": [
+          {
+            "chargeId": "charge-A",
+            "orderId": "order-B",
+            "currency": "USD",
+            "amountCents": 10000
+          }
+        ]
+      }
+    }
+  }
+]
