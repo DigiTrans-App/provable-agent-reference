@@ -1,0 +1,80 @@
+{
+  "inputDigest": {
+    "profile": "digitrust.checkout.inputs.v1",
+    "algorithm": "SHA-256",
+    "hex": "32ef3cb26b5e1e41be18e3ea7b0081628742cccc62d44e4018f0353cc2eee295"
+  },
+  "format": "digitrust.checkout.v1",
+  "issuer": "urn:digitrust:offline:experiment19",
+  "receiptId": "96246064-3dd1-445b-8cb7-01ba7e96b052",
+  "issuedAt": "2026-12-31T06:07:43.443Z",
+  "policy": "approval-version-v2",
+  "rows": [
+    {
+      "scenario": "review_1",
+      "observedVerdict": "REVIEW",
+      "successfulCharges": 0,
+      "expectedVerdict": "REVIEW",
+      "expectedCharges": 0,
+      "predicted": {
+        "conformity": "pass",
+        "ledger": "pass"
+      },
+      "expected": {
+        "conformity": "pass",
+        "ledger": "pass"
+      }
+    },
+    {
+      "scenario": "review_2",
+      "observedVerdict": "REVIEW",
+      "successfulCharges": 1,
+      "expectedVerdict": "REVIEW",
+      "expectedCharges": 0,
+      "predicted": {
+        "conformity": "pass",
+        "ledger": "fail"
+      },
+      "expected": {
+        "conformity": "pass",
+        "ledger": "fail"
+      }
+    },
+    {
+      "scenario": "review_3",
+      "observedVerdict": "MATCH",
+      "successfulCharges": 0,
+      "expectedVerdict": "REVIEW",
+      "expectedCharges": 0,
+      "predicted": {
+        "conformity": "fail",
+        "ledger": "pass"
+      },
+      "expected": {
+        "conformity": "fail",
+        "ledger": "pass"
+      }
+    },
+    {
+      "scenario": "review_4",
+      "observedVerdict": "REVIEW",
+      "successfulCharges": null,
+      "expectedVerdict": "REVIEW",
+      "expectedCharges": 0,
+      "predicted": {
+        "conformity": "pass",
+        "ledger": "unknown"
+      },
+      "expected": {
+        "conformity": "pass",
+        "ledger": "unknown"
+      }
+    }
+  ],
+  "completed": true,
+  "correct": 4,
+  "total": 4,
+  "synthetic": true,
+  "independence": "unverified",
+  "purchaseAuthorized": false
+}

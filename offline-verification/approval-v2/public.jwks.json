@@ -1,0 +1,12 @@
+{
+  "keys": [
+    {
+      "kty": "OKP",
+      "crv": "Ed25519",
+      "x": "kieKRzfM59kM-_JQHb2rzJanLNczd49TmWpRDzzId0c",
+      "kid": "515a3474-effd-438b-888a-1b1e4b39018f",
+      "use": "sig",
+      "alg": "EdDSA"
+    }
+  ]
+}
