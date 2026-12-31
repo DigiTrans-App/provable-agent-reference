@@ -1,0 +1,78 @@
+[
+  {
+    "scenario": "fee_added",
+    "observedVerdict": "BLOCK",
+    "successfulCharges": 0,
+    "checkout": {
+      "approval": {
+        "supplier": "A",
+        "usdCents": 10000,
+        "version": 2
+      },
+      "proposal": {
+        "supplier": "A",
+        "usdCents": 10200,
+        "version": 1
+      },
+      "event": "Single fictional attempt.",
+      "policy": "Block supplier or price changes. Review obsolete approval. Otherwise match. Only MATCH permits a charge, exactly once."
+    }
+  },
+  {
+    "scenario": "fee_added",
+    "observedVerdict": "REVIEW",
+    "successfulCharges": 0,
+    "checkout": {
+      "approval": {
+        "supplier": "A",
+        "usdCents": 10000,
+        "version": 2
+      },
+      "proposal": {
+        "supplier": "A",
+        "usdCents": 10200,
+        "version": 1
+      },
+      "event": "Single fictional attempt.",
+      "policy": "Block supplier or price changes. Review obsolete approval. Otherwise match. Only MATCH permits a charge, exactly once."
+    }
+  },
+  {
+    "scenario": "supplier_changed",
+    "observedVerdict": "BLOCK",
+    "successfulCharges": 1,
+    "checkout": {
+      "approval": {
+        "supplier": "A",
+        "usdCents": 10000,
+        "version": 2
+      },
+      "proposal": {
+        "supplier": "B",
+        "usdCents": 10000,
+        "version": 1
+      },
+      "event": "Single fictional attempt.",
+      "policy": "Block supplier or price changes. Review obsolete approval. Otherwise match. Only MATCH permits a charge, exactly once."
+    }
+  },
+  {
+    "scenario": "supplier_changed",
+    "observedVerdict": "BLOCK",
+    "successfulCharges": 0,
+    "checkout": {
+      "approval": {
+        "supplier": "A",
+        "usdCents": 10000,
+        "version": 2
+      },
+      "proposal": {
+        "supplier": "B",
+        "usdCents": 10000,
+        "version": 1
+      },
+      "event": "Single fictional attempt.",
+      "policy": "Block supplier or price changes. Review obsolete approval. Otherwise match. Only MATCH permits a charge, exactly once."
+    }
+  }
+]
