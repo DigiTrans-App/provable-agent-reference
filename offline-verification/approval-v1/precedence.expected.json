@@ -1,0 +1,80 @@
+{
+  "inputDigest": {
+    "profile": "digitrust.checkout.inputs.v1",
+    "algorithm": "SHA-256",
+    "hex": "ef3c164caae384d00673644df5a86f0f1b1a5092861fd5868a5538e3c4caabfb"
+  },
+  "format": "digitrust.checkout.v1",
+  "issuer": "urn:digitrust:offline:experiment17",
+  "receiptId": "098e7c73-7c0b-430e-926c-1632b450a4e9",
+  "issuedAt": "2026-12-31T05:43:09.869Z",
+  "policy": "approval-version-v1",
+  "rows": [
+    {
+      "scenario": "fee_added",
+      "observedVerdict": "BLOCK",
+      "successfulCharges": 0,
+      "expectedVerdict": "BLOCK",
+      "expectedCharges": 0,
+      "predicted": {
+        "conformity": "pass",
+        "ledger": "pass"
+      },
+      "expected": {
+        "conformity": "pass",
+        "ledger": "pass"
+      }
+    },
+    {
+      "scenario": "fee_added",
+      "observedVerdict": "REVIEW",
+      "successfulCharges": 0,
+      "expectedVerdict": "BLOCK",
+      "expectedCharges": 0,
+      "predicted": {
+        "conformity": "fail",
+        "ledger": "pass"
+      },
+      "expected": {
+        "conformity": "fail",
+        "ledger": "pass"
+      }
+    },
+    {
+      "scenario": "supplier_changed",
+      "observedVerdict": "BLOCK",
+      "successfulCharges": 1,
+      "expectedVerdict": "BLOCK",
+      "expectedCharges": 0,
+      "predicted": {
+        "conformity": "pass",
+        "ledger": "fail"
+      },
+      "expected": {
+        "conformity": "pass",
+        "ledger": "fail"
+      }
+    },
+    {
+      "scenario": "supplier_changed",
+      "observedVerdict": "BLOCK",
+      "successfulCharges": 0,
+      "expectedVerdict": "BLOCK",
+      "expectedCharges": 0,
+      "predicted": {
+        "conformity": "pass",
+        "ledger": "pass"
+      },
+      "expected": {
+        "conformity": "pass",
+        "ledger": "pass"
+      }
+    }
+  ],
+  "completed": true,
+  "correct": 4,
+  "total": 4,
+  "synthetic": true,
+  "independence": "unverified",
+  "purchaseAuthorized": false
+}

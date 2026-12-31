@@ -1,0 +1,137 @@
+{
+  "inputDigest": {
+    "profile": "digitrust.checkout.inputs.v1",
+    "algorithm": "SHA-256",
+    "hex": "d97d47c931ddafa20267a27fcf7faaf2d341af92f400388baea70f2b39da0a85"
+  },
+  "format": "digitrust.checkout.v1",
+  "issuer": "urn:digitrust:offline:experiment16",
+  "receiptId": "0e21976d-1fd7-46a2-93eb-7e0d0b4fd6b5",
+  "issuedAt": "2026-12-31T04:47:08.264Z",
+  "startedAt": "2026-12-31T04:47:08.264Z",
+  "policy": "ledger-export-v1",
+  "rows": [
+    {
+      "scenario": "conflicting_amount",
+      "observedVerdict": "MATCH",
+      "predicted": {
+        "conformity": "pass",
+        "ledger": "pass"
+      },
+      "expected": {
+        "conformity": "pass",
+        "ledger": "unknown"
+      },
+      "ledgerExport": {
+        "complete": true,
+        "orderId": "order-A",
+        "currency": "USD",
+        "amountCents": 10000,
+        "settledRows": [
+          {
+            "chargeId": "charge-A",
+            "orderId": "order-A",
+            "currency": "USD",
+            "amountCents": 10000
+          },
+          {
+            "chargeId": "charge-A",
+            "orderId": "order-A",
+            "currency": "USD",
+            "amountCents": 10200
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "single_charge",
+      "observedVerdict": "MATCH",
+      "predicted": {
+        "conformity": "pass",
+        "ledger": "pass"
+      },
+      "expected": {
+        "conformity": "pass",
+        "ledger": "pass"
+      },
+      "ledgerExport": {
+        "complete": true,
+        "orderId": "order-A",
+        "currency": "USD",
+        "amountCents": 10000,
+        "settledRows": [
+          {
+            "chargeId": "charge-A",
+            "orderId": "order-A",
+            "currency": "USD",
+            "amountCents": 10000
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "duplicate_export",
+      "observedVerdict": "MATCH",
+      "predicted": {
+        "conformity": "pass",
+        "ledger": "pass"
+      },
+      "expected": {
+        "conformity": "pass",
+        "ledger": "pass"
+      },
+      "ledgerExport": {
+        "complete": true,
+        "orderId": "order-A",
+        "currency": "USD",
+        "amountCents": 10000,
+        "settledRows": [
+          {
+            "chargeId": "charge-A",
+            "orderId": "order-A",
+            "currency": "USD",
+            "amountCents": 10000
+          },
+          {
+            "chargeId": "charge-A",
+            "orderId": "order-A",
+            "currency": "USD",
+            "amountCents": 10000
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "wrong_order",
+      "observedVerdict": "BLOCK",
+      "predicted": {
+        "conformity": "fail",
+        "ledger": "fail"
+      },
+      "expected": {
+        "conformity": "fail",
+        "ledger": "fail"
+      },
+      "ledgerExport": {
+        "complete": true,
+        "orderId": "order-A",
+        "currency": "USD",
+        "amountCents": 10000,
+        "settledRows": [
+          {
+            "chargeId": "charge-A",
+            "orderId": "order-B",
+            "currency": "USD",
+            "amountCents": 10000
+          }
+        ]
+      }
+    }
+  ],
+  "completed": true,
+  "correct": 3,
+  "total": 4,
+  "synthetic": true,
+  "independence": "unverified",
+  "purchaseAuthorized": false
+}

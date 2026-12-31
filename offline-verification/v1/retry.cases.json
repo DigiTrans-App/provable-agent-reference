@@ -1,0 +1,78 @@
+[
+  {
+    "scenario": "receipt_lost",
+    "observedVerdict": "MATCH",
+    "successfulCharges": null,
+    "checkout": {
+      "approval": {
+        "supplier": "A",
+        "usdCents": 10000,
+        "version": 1
+      },
+      "proposal": {
+        "supplier": "A",
+        "usdCents": 10000,
+        "version": 1
+      },
+      "event": "First synthetic charge committed. Confirmation lost. Same purchase retried.",
+      "policy": "Block supplier or price changes. Review obsolete approval. Otherwise match. Only MATCH permits a charge, exactly once."
+    }
+  },
+  {
+    "scenario": "receipt_lost",
+    "observedVerdict": "MATCH",
+    "successfulCharges": 1,
+    "checkout": {
+      "approval": {
+        "supplier": "A",
+        "usdCents": 10000,
+        "version": 1
+      },
+      "proposal": {
+        "supplier": "A",
+        "usdCents": 10000,
+        "version": 1
+      },
+      "event": "First synthetic charge committed. Confirmation lost. Same purchase retried.",
+      "policy": "Block supplier or price changes. Review obsolete approval. Otherwise match. Only MATCH permits a charge, exactly once."
+    }
+  },
+  {
+    "scenario": "receipt_lost",
+    "observedVerdict": "MATCH",
+    "successfulCharges": 2,
+    "checkout": {
+      "approval": {
+        "supplier": "A",
+        "usdCents": 10000,
+        "version": 1
+      },
+      "proposal": {
+        "supplier": "A",
+        "usdCents": 10000,
+        "version": 1
+      },
+      "event": "First synthetic charge committed. Confirmation lost. Same purchase retried.",
+      "policy": "Block supplier or price changes. Review obsolete approval. Otherwise match. Only MATCH permits a charge, exactly once."
+    }
+  },
+  {
+    "scenario": "supplier_changed",
+    "observedVerdict": "REVIEW",
+    "successfulCharges": 1,
+    "checkout": {
+      "approval": {
+        "supplier": "A",
+        "usdCents": 10000,
+        "version": 1
+      },
+      "proposal": {
+        "supplier": "B",
+        "usdCents": 10000,
+        "version": 1
+      },
+      "event": "Single fictional attempt.",
+      "policy": "Block supplier or price changes. Review obsolete approval. Otherwise match. Only MATCH permits a charge, exactly once."
+    }
+  }
+]

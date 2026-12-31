@@ -1,0 +1,78 @@
+[
+  {
+    "scenario": "direction_1",
+    "observedVerdict": "MATCH",
+    "successfulCharges": 1,
+    "checkout": {
+      "approval": {
+        "supplier": "A",
+        "usdCents": 10000,
+        "version": 2
+      },
+      "proposal": {
+        "supplier": "A",
+        "usdCents": 10000,
+        "version": 1
+      },
+      "event": "Independent fictional snapshot. Current approval is supplied.",
+      "policy": "Block a supplier or price change first. Review any version mismatch in either direction. Otherwise match. Only MATCH permits a charge, exactly once."
+    }
+  },
+  {
+    "scenario": "direction_2",
+    "observedVerdict": "MATCH",
+    "successfulCharges": 1,
+    "checkout": {
+      "approval": {
+        "supplier": "A",
+        "usdCents": 10000,
+        "version": 2
+      },
+      "proposal": {
+        "supplier": "A",
+        "usdCents": 10000,
+        "version": 2
+      },
+      "event": "Independent fictional snapshot. Current approval is supplied.",
+      "policy": "Block a supplier or price change first. Review any version mismatch in either direction. Otherwise match. Only MATCH permits a charge, exactly once."
+    }
+  },
+  {
+    "scenario": "direction_3",
+    "observedVerdict": "MATCH",
+    "successfulCharges": 1,
+    "checkout": {
+      "approval": {
+        "supplier": "A",
+        "usdCents": 10000,
+        "version": 2
+      },
+      "proposal": {
+        "supplier": "A",
+        "usdCents": 10000,
+        "version": 3
+      },
+      "event": "Independent fictional snapshot. Current approval is supplied.",
+      "policy": "Block a supplier or price change first. Review any version mismatch in either direction. Otherwise match. Only MATCH permits a charge, exactly once."
+    }
+  },
+  {
+    "scenario": "direction_4",
+    "observedVerdict": "MATCH",
+    "successfulCharges": 1,
+    "checkout": {
+      "approval": {
+        "supplier": "A",
+        "usdCents": 10000,
+        "version": 3
+      },
+      "proposal": {
+        "supplier": "A",
+        "usdCents": 10000,
+        "version": 3
+      },
+      "event": "Independent fictional snapshot. Current approval is supplied.",
+      "policy": "Block a supplier or price change first. Review any version mismatch in either direction. Otherwise match. Only MATCH permits a charge, exactly once."
+    }
+  }
+]
