@@ -58,7 +58,7 @@ def run(name, key):
     require(record['inputDigest'] == dict(profile=PROFILE, algorithm='SHA-256', hex=digest), 'digest')
     require(len(cases) == len(record['rows']) == record['total'] == 4, 'size')
     correct = 0
-    for i, (case, row, result) in enumerate(zip(cases, record['rows'], findings), 1):
+    for i, (case, row, result) in enumerate(zip(cases, record['rows'], findings, strict=True), 1):
         require(all(case[k] == row[k] for k in ('scenario','observedVerdict','successfulCharges')), 'row')
         require(result == (row['expectedVerdict'], row['expectedCharges'], row['expected']), 'policy')
         correct += result[2] == row['predicted']
